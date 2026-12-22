@@ -174,7 +174,7 @@ function choices(k){
  return `<div class="row">${Object.entries(themes).map(([t,name])=>`<button class="card" data-theme="${t}" aria-pressed="${data.months[k]===t}">${backdrop(t)}${name}</button>`).join('')}</div><p>切换主题会保留这个月的所有瞬间。</p>`
 }
 function settings(){
- main.innerHTML=`<section class="panel"><h1>设置</h1><h3>本月主题</h3>${choices(current)}<h3>备份与恢复</h3><p>收藏只保存在当前浏览器，不会上传或跨设备同步。清除网站数据前，请先导出备份。</p><div class="row"><button id="export">导出 JSON</button><button id="restore">恢复备份</button></div><input hidden type="file" accept=".json,application/json"></section>`
+ main.innerHTML=`<section class="panel"><h3>本月主题</h3>${choices(current)}<h3>备份与恢复</h3><p>收藏只保存在当前浏览器，不会上传或跨设备同步。清除网站数据前，请先导出备份。</p><div class="row"><button id="export">导出 JSON</button><button id="restore">恢复备份</button></div><input hidden type="file" accept=".json,application/json"></section>`
  showInstall($('.panel'))
  $('#export').onclick=()=>{
  const a=document.createElement('a')

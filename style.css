@@ -65,6 +65,7 @@ dialog #title{padding-inline:28px;font-size:clamp(18px,5vw,22px)}
 h2,h1{margin:0 0 20px;font-size:23px}
 .panel{max-width:780px;margin:auto}
 .panel h2,h3{margin:26px 0 12px}
+.panel>h3:first-child{margin-top:0}
 textarea,input,select{min-width:0;background:white;border-radius:14px;padding:12px}
 textarea,input{width:100%;resize:vertical}
 .options{margin:18px 0;gap:14px}
