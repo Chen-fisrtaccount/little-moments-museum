@@ -18,6 +18,7 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 const label=m=>m.slice(0,4)+'年'+Number(m.slice(5))+'月'
 const stamp=r=>new Date(r.created).toLocaleString('zh-CN',{dateStyle:'long',timeStyle:'short'})
 const pick=a=>a[Math.floor(Math.random()*a.length)]
+const backdrop=t=>document.querySelector('#art')?.content.querySelector('.'+t)?.outerHTML||`<img src="${t}.webp" alt="">`
 let data={version:1,months:{},records:[]},raw,locked=false
 try{raw=localStorage.getItem(key);if(raw!==null)data=validate(JSON.parse(raw))}
 catch{locked=true}
@@ -57,7 +58,7 @@ function render(){
  const layers=[...new Set(rows.map(r=>Math.floor(r.slot/size)))].sort((a,b)=>a-b)
  if(!layers.includes(layer))layer=layers[0]||0
  main.innerHTML=`<section class="world ${t}">
- <div class="picture">${scene(rows,t,layer)}</div>
+ <div class="picture">${backdrop(t)}${scene(rows,t,layer)}</div>
  <button class="date">${icon('calendar')}${label(m)}${icon('down')}</button>
  <button class="theme">${icon(t)}${themes[t]}${icon('down')}</button>
  ${!rows.length?`<span class="hint">✦　${m!==current?'这个月还没有收藏':t==='tree'?'收藏一个瞬间，为小树挂上第一份美好':'收藏一个瞬间，点亮第一颗星星'}　✦</span>`:layers.length>1?`<div class="layers"><button id="prev" aria-label="上一层">‹</button>${layers.indexOf(layer)+1} / ${layers.length}<button id="next" aria-label="下一层">›</button></div>`:''}</section>
@@ -159,7 +160,7 @@ function historyPage(){
  main.innerHTML=`<section class="panel"><h1>时光收藏</h1>${months().map(k=>{
  const y=k.slice(0,4),heading=y!==year?`<h3>${y}年</h3>`:''
  year=y
- return heading+`<button class="card" data-month="${k}"><img src="${data.months[k]}.webp" alt="">${Number(k.slice(5))}月 · ${themes[data.months[k]]}</button>`
+ return heading+`<button class="card" data-month="${k}">${backdrop(data.months[k])}${Number(k.slice(5))}月 · ${themes[data.months[k]]}</button>`
  }).join('')}
  <h2>所有瞬间</h2><div class="row"><input type="search" aria-label="搜索描述" placeholder="搜索描述"><select aria-label="月份"><option value="">全部月份</option>${months().map(k=>`<option value="${k}">${label(k)}</option>`).join('')}</select></div><div id="list"></div></section>`
  $('input').value=query;$('select').value=filter
@@ -170,7 +171,7 @@ function historyPage(){
  $('input').oninput=$('select').onchange=list;list()
 }
 function choices(k){
- return `<div class="row">${Object.entries(themes).map(([t,name])=>`<button class="card" data-theme="${t}" aria-pressed="${data.months[k]===t}"><img src="${t}.webp" alt="">${name}</button>`).join('')}</div><p>切换主题会保留这个月的所有瞬间。</p>`
+ return `<div class="row">${Object.entries(themes).map(([t,name])=>`<button class="card" data-theme="${t}" aria-pressed="${data.months[k]===t}">${backdrop(t)}${name}</button>`).join('')}</div><p>切换主题会保留这个月的所有瞬间。</p>`
 }
 function settings(){
  main.innerHTML=`<section class="panel"><h1>设置</h1><h3>本月主题</h3>${choices(current)}<h3>备份与恢复</h3><p>收藏只保存在当前浏览器，不会上传或跨设备同步。清除网站数据前，请先导出备份。</p><div class="row"><button id="export">导出 JSON</button><button id="restore">恢复备份</button></div><input hidden type="file" accept=".json,application/json"></section>`
